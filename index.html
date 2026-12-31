@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#09162b">
+  <meta name="description" content="Operasi Integritas — game arcade investigasi antikorupsi fiktif berlatar Jakarta.">
+  <title>Operasi Integritas — Arcade 2.5D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Operasi Integritas">
+    <span class="brand-mark">OI</span><span><b>OPERASI INTEGRITAS</b><small>BURU KORUPTOR</small></span>
+  </a>
+  <div class="player-stats"><span id="level">LV. 1</span><span id="xp">0 XP</span><span id="coins">🪙 0</span></div>
+</header>
+
+<main>
+  <section id="home" class="screen home-screen">
+    <div class="hero-copy">
+      <p class="eyebrow">ARCADE INVESTIGATION • JAKARTA</p>
+      <h1>UNGKAP BUKTI.<br><em>TANGKAP KORUPSI.</em></h1>
+      <p>Jelajahi kota, pecahkan teka-teki, kejar target, dan buktikan integritasmu.</p>
+      <div class="hero-actions">
+        <button id="play" class="btn btn-gold">▶ MULAI MISI</button>
+        <button id="characters" class="btn btn-blue">PILIH KARAKTER</button>
+      </div>
+    </div>
+    <div class="hero-art" aria-label="Ilustrasi skyline Jakarta">
+      <div class="sun"></div><div class="monas"><i></i></div>
+      <div class="skyline"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+      <div class="road"></div>
+      <div class="hero-agent"><span class="head"></span><span class="body"></span><span class="leg l"></span><span class="leg r"></span></div>
+      <div class="target-silhouette"><span></span></div>
+    </div>
+    <div class="ad-slot ad-home"><span>AREA IKLAN</span><small>Ruang sponsor — iklan hanya tampil setelah integrasi dan persetujuan jaringan iklan.</small></div>
+    <p class="disclaimer">Seluruh karakter, nama, dan kasus dalam game ini fiktif. Game ini tidak menggambarkan orang nyata.</p>
+  </section>
+
+  <section id="character" class="screen panel-screen" hidden>
+    <button class="back" data-back>← Kembali</button>
+    <p class="eyebrow">PILIH SPECIALIST</p><h2>Tim Investigasi</h2>
+    <div class="character-grid">
+      <button class="character-card selected" data-role="Penyidik"><span class="avatar avatar-blue">P</span><b>Penyidik</b><small>Jangkauan interaksi lebih luas</small><strong>TERBUKA</strong></button>
+      <button class="character-card" data-role="Analis Data"><span class="avatar avatar-purple">A</span><b>Analis Data</b><small>Petunjuk puzzle lebih jelas</small><strong>TERBUKA</strong></button>
+      <button class="character-card locked" data-role="Auditor"><span class="avatar avatar-gold">Au</span><b>Auditor</b><small>Bonus koin misi +20%</small><strong>BUKA DI LV. 2</strong></button>
+    </div>
+    <button id="selectRole" class="btn btn-gold">GUNAKAN KARAKTER</button>
+  </section>
+
+  <section id="missions" class="screen panel-screen" hidden>
+    <button class="back" data-back>← Kembali</button>
+    <p class="eyebrow">PETA OPERASI</p><h2>Jakarta: Pilih Lokasi</h2>
+    <div class="map-card">
+      <div class="map-road road-a"></div><div class="map-road road-b"></div>
+      <button class="map-pin pin-one" data-mission="0"><b>01</b><small>Monas</small></button>
+      <button class="map-pin pin-two" data-mission="1"><b>02</b><small>Sudirman</small></button>
+      <button class="map-pin pin-three" data-mission="2"><b>03</b><small>Tanjung Priok</small></button>
+      <div class="map-monas">MONAS</div>
+    </div>
+    <div id="missionInfo" class="mission-info"><b>01 · Proyek Jembatan Nusantara</b><span>Kesulitan: Menengah · Kumpulkan bukti dan lakukan pengejaran.</span></div>
+    <button id="launchMission" class="btn btn-gold">MULAI OPERASI</button>
+  </section>
+
+  <section id="game" class="screen game-screen" hidden>
+    <div class="game-hud">
+      <div><b id="missionTitle">OPERASI 01</b><small id="objective">Cari 3 bukti di area.</small></div>
+      <div class="hud-right"><span id="timer">02:00</span><button id="pause" class="icon-btn">Ⅱ</button></div>
+    </div>
+    <div class="game-wrap">
+      <canvas id="world" width="960" height="540" aria-label="Area permainan"></canvas>
+      <div class="game-toast" id="toast">Cari petunjuk di sekitar lokasi.</div>
+    </div>
+    <div class="game-controls">
+      <div class="joystick" id="joystick" aria-label="Joystick"><div class="stick-knob" id="stickKnob"></div></div>
+      <div class="control-actions">
+        <button id="dodge" class="btn btn-blue">↗ HINDAR</button>
+        <button id="interact" class="btn btn-gold">INTERAKSI</button>
+      </div>
+    </div>
+    <div class="game-footer"><span id="evidenceCount">BUKTI 0/3</span><span>WASD / tombol panah untuk bergerak</span></div>
+    <div class="ad-slot ad-break"><span>AREA IKLAN</span><small>Slot sponsor non-interaktif di luar area kontrol permainan.</small></div>
+  </section>
+
+  <section id="result" class="screen panel-screen" hidden>
+    <p class="eyebrow">OPERASI SELESAI</p><h2 id="resultTitle">MISI BERHASIL!</h2>
+    <div class="reward-card"><div>🏆</div><b id="rewardText">+250 XP · +100 Koin</b><small id="achievementText">Achievement terbuka</small></div>
+    <div class="ad-slot"><span>AREA IKLAN</span><small>Slot sponsor setelah misi — tidak menghalangi tombol permainan.</small></div>
+    <button id="nextMission" class="btn btn-gold">LANJUTKAN</button>
+    <button class="btn btn-blue" data-home>MENU UTAMA</button>
+  </section>
+
+  <section id="achievements" class="screen panel-screen" hidden>
+    <button class="back" data-back>← Kembali</button>
+    <p class="eyebrow">PROGRES PEMAIN</p><h2>Achievement</h2>
+    <div id="achievementList" class="achievement-list"></div>
+  </section>
+</main>
+
+<footer><button id="showMissions">MISI</button><button id="showAchievements">ACHIEVEMENT</button><span>OPERASI INTEGRITAS · DEMO</span></footer>
+
+<dialog id="puzzleDialog" class="modal">
+  <p class="eyebrow">BOSS PUZZLE · ANALISIS BUKTI</p><h2 id="puzzleQuestion">Pertanyaan</h2>
+  <div id="puzzleAnswers" class="answers"></div>
+  <button id="closePuzzle" class="btn btn-blue">TUTUP</button>
+</dialog>
+<dialog id="pauseDialog" class="modal">
+  <h2>Operasi dijeda</h2><p>Istirahat sejenak, agen.</p>
+  <button id="resume" class="btn btn-gold">LANJUTKAN</button><button id="exit" class="btn btn-blue">KELUAR MISI</button>
+</dialog>
+<script src="game.js"></script>
+</body></html>
